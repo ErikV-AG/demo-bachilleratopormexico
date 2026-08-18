@@ -1,0 +1,888 @@
+/* ==========================================================================
+   Campus Flexible — DEMO visual
+   Réplica en CSS del tema Material-UI del proyecto original.
+   Los colores se inyectan desde js/data.js como variables CSS.
+   ========================================================================== */
+
+/* ---------- Tipografía institucional ------------------------------------ */
+@font-face {
+  font-family: 'Gotham';
+  src: url('../fonts/Gotham-Bold_0.otf') format('opentype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('../fonts/GothamMedium_0.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gotham';
+  src: url('../fonts/GothamBook.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --primary: #0C4D88;
+  --primary-300: #005A9B;
+  --primary-light: #005A9BCC;
+  --success: #1F7B5C;
+  --warning: #D9A514;
+  --error: #E02B1D;
+  --disabled: #7B8186;
+  --grey-50: #E6EFFC;
+  --grey-100: #7B8186;
+  --grey-200: #758FA8;
+  --grey-300: #AAB1B6;
+  --grey-500: #231F20;
+  --grey-600: #5B6172;
+  --text: #231F20;
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --divider: rgba(0, 0, 0, 0.12);
+  --action-hover: rgba(0, 0, 0, 0.04);
+  --action-selected: rgba(0, 0, 0, 0.08);
+  --paper: #ffffff;
+  --drawer-w: 240px;
+  --drawer-w-mini: 90px;
+  --shadow-1: 0px 2px 1px -1px rgba(0,0,0,.2), 0px 1px 1px 0px rgba(0,0,0,.14), 0px 1px 3px 0px rgba(0,0,0,.12);
+  --shadow-2: 0px 3px 1px -2px rgba(0,0,0,.2), 0px 2px 2px 0px rgba(0,0,0,.14), 0px 1px 5px 0px rgba(0,0,0,.12);
+  --shadow-8: 0px 5px 5px -3px rgba(0,0,0,.2), 0px 8px 10px 1px rgba(0,0,0,.14), 0px 3px 14px 2px rgba(0,0,0,.12);
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); }
+
+/* ---------- Escala tipográfica (MUI theme.typography) ------------------- */
+.h1, .h2, .h3, .h4, .h5 { font-family: Gotham, Roboto, Arial, sans-serif; margin: 0; }
+.h1 { font-weight: 700; font-size: 4rem;    line-height: 1.1875; }
+.h2 { font-weight: 600; font-size: 2.25rem; line-height: 1.222; }
+.h3 { font-weight: 600; font-size: 1.75rem; line-height: 1.286; }
+.h4 { font-weight: 600; font-size: 1.25rem; line-height: 1.4; }
+.h5 { font-weight: 700; font-size: 1.25rem; line-height: 1.4; }
+.body1 { font-weight: 400; font-size: .875rem;  line-height: 1.429; }
+.body2 { font-weight: 400; font-size: 1rem;     line-height: 1.5; }
+.body3 { font-weight: 400; font-size: 1.125rem; line-height: 1.333; }
+.subtitle1 { font-weight: 500; font-size: 1rem; line-height: 1.5; }
+
+@media (max-width: 1366px) {
+  .h1 { font-size: 3rem; } .h2 { font-size: 1.875rem; } .h3 { font-size: 1.5rem; }
+  .h4, .h5 { font-size: 1.125rem; } .body1 { font-size: .8125rem; }
+  .body2, .subtitle1 { font-size: .9375rem; } .body3 { font-size: 1.0625rem; }
+}
+@media (max-width: 900px) {
+  .h1 { font-size: 2.5rem; } .h2 { font-size: 1.5rem; } .h3 { font-size: 1.25rem; }
+  .h4, .h5 { font-size: 1rem; } .body2, .subtitle1, .body3 { font-size: .875rem; }
+}
+@media (max-width: 600px) {
+  .h1 { font-size: 2rem; } .h2 { font-size: 1.375rem; } .h3 { font-size: 1.125rem; }
+  .h4, .h5 { font-size: .9375rem; }
+}
+
+.c-primary   { color: var(--primary); }
+.c-success   { color: var(--success); }
+.c-warning   { color: var(--warning); }
+.c-error     { color: var(--error); }
+.c-disabled  { color: var(--disabled); }
+.c-grey      { color: var(--grey-100); }
+.bold { font-weight: 700; }
+
+/* ---------- Botones (MuiButton) ----------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; min-width: 64px; padding: 6px 16px;
+  border-radius: 4px; border: none; cursor: pointer;
+  font-family: Roboto, Arial, sans-serif; font-size: .875rem; font-weight: 500;
+  letter-spacing: .02857em; text-transform: none; line-height: 1.75;
+  transition: background-color .25s, box-shadow .25s, border-color .25s;
+  text-decoration: none;
+}
+.btn--contained { background: var(--primary); color: #fff; box-shadow: var(--shadow-2); }
+.btn--contained:hover { background: color-mix(in srgb, var(--primary) 85%, #000); box-shadow: var(--shadow-8); }
+.btn--outlined { background: transparent; color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 50%, transparent); }
+.btn--outlined:hover { background: color-mix(in srgb, var(--primary) 4%, transparent); border-color: var(--primary); }
+.btn--text { background: transparent; color: var(--primary); }
+.btn--text:hover { background: var(--action-hover); }
+.btn--warning { background: var(--warning); color: #fff; }
+.btn--warning:hover { background: color-mix(in srgb, var(--warning) 85%, #000); }
+.btn--success { background: var(--success); color: #fff; }
+.btn--success:hover { background: color-mix(in srgb, var(--success) 85%, #000); }
+.btn--grey { background: var(--disabled); color: #fff; }
+.btn[disabled], .btn--disabled { cursor: default; pointer-events: none; }
+.btn--contained[disabled] { background: rgba(0,0,0,.12); color: rgba(0,0,0,.26); box-shadow: none; }
+.btn--outlined[disabled] { color: rgba(0,0,0,.26); border-color: rgba(0,0,0,.12); }
+.btn--full { width: 100%; }
+.btn--tall { height: auto; padding-top: 12px; padding-bottom: 12px; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 8px; border: none; background: none;
+  border-radius: 50%; cursor: pointer; color: var(--primary); position: relative;
+  transition: background-color .2s;
+}
+.icon-btn:hover { background: var(--action-hover); }
+
+/* ---------- Íconos ------------------------------------------------------ */
+.svg-icon { width: 24px; height: 24px; display: inline-block; flex: none; }
+.svg-icon svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- Campos de texto (MuiTextField outlined) --------------------- */
+.field { position: relative; margin-bottom: 0; }
+.field input {
+  width: 100%; height: 56px; padding: 0 14px;
+  font-family: inherit; font-size: 1rem; color: var(--text);
+  background: transparent; border: 1px solid rgba(0,0,0,.23); border-radius: 4px;
+  outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.field input:hover { border-color: var(--text); }
+.field input:focus { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.field label {
+  position: absolute; left: 14px; top: 16px; padding: 0 4px;
+  font-size: 1rem; color: var(--text-secondary); background: #fff;
+  pointer-events: none; transform-origin: left top;
+  transition: transform .15s ease, color .15s ease;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  transform: translate(0, -25px) scale(.75); color: var(--primary);
+}
+.field input::placeholder { color: transparent; }
+.field input:focus::placeholder { color: rgba(0,0,0,.35); }
+.field .adornment {
+  position: absolute; right: 6px; top: 8px; color: var(--text-secondary);
+}
+
+/* ---------- Sidenav (MuiDrawer permanent, hover expand) ----------------- */
+.sidenav {
+  position: fixed; inset: 0 auto 0 0; z-index: 1200;
+  width: var(--drawer-w-mini);
+  background: #fff; overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  display: flex; flex-direction: column;
+  transition: width .225s cubic-bezier(.4,0,.6,1);
+  white-space: nowrap;
+}
+.sidenav.is-open { width: var(--drawer-w); }
+.sidenav__top { display: flex; flex-direction: column; align-items: center; flex-grow: 2; overflow-y: auto; overflow-x: hidden; }
+.sidenav__top::-webkit-scrollbar { width: 4px; }
+.sidenav__top::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: 4px; }
+
+.sidenav__logo { position: relative; margin: 32px 0 29px; height: 80px; width: 100%; }
+.sidenav__logo img {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity .1s ease-in-out;
+}
+.sidenav__logo .logo-full { width: 200px; max-width: 200px; opacity: 0; visibility: hidden; }
+.sidenav__logo .logo-mini { width: 55px; max-width: 55px; opacity: 1; }
+.sidenav.is-open .logo-full { opacity: 1; visibility: visible; }
+.sidenav.is-open .logo-mini { opacity: 0; visibility: hidden; }
+
+.sidenav__section-title {
+  display: flex; width: 100%; justify-content: center;
+  color: var(--primary); font-weight: 700; font-size: .875rem;
+}
+.sidenav.is-open .sidenav__section-title { justify-content: flex-start; margin-left: 48px; font-size: 18px; }
+.sidenav__section-title--more { color: var(--grey-600); }
+
+.sidenav__list { list-style: none; margin: 8px 0; padding: 0; width: 100%; }
+.sidenav__item {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 28px; cursor: pointer;
+  color: var(--text); transition: background-color .2s;
+  border: none; background: none; width: 100%; text-align: left;
+  font-family: inherit; font-size: 1rem;
+}
+.sidenav.is-open .sidenav__item { justify-content: flex-start; }
+.sidenav__item:hover { background: var(--action-hover); }
+.sidenav__item.is-selected { background: var(--action-selected); color: var(--primary); }
+.sidenav__item.is-selected:hover { background: var(--action-hover); }
+.sidenav__item .svg-icon { color: var(--primary); }
+.sidenav.is-open .sidenav__item .svg-icon { margin-right: 24px; }
+.sidenav__item-text { display: none; flex: 1; font-size: 1rem; }
+.sidenav.is-open .sidenav__item-text { display: block; }
+.sidenav__count {
+  display: none; align-items: center; justify-content: center;
+  width: 24px; height: 20px; border-radius: 6px;
+  background: var(--primary); color: #fff; font-size: 12px; line-height: 24px;
+}
+.sidenav.is-open .sidenav__count { display: flex; }
+
+.sidenav__divider { width: 50%; height: 1px; background: var(--divider); margin: 8px 0; }
+.sidenav.is-open .sidenav__divider { width: 90%; }
+
+.sidenav__user {
+  height: 70px; display: flex; align-items: center; gap: 10px;
+  justify-content: center; flex: none; cursor: pointer;
+}
+.sidenav.is-open .sidenav__user { justify-content: flex-start; padding-left: 20px; }
+.sidenav__user-info { display: none; }
+.sidenav.is-open .sidenav__user-info { display: block; }
+.sidenav__user-info .name { font-size: .875rem; line-height: 1.4; }
+.sidenav__user-info .city { font-size: .875rem; color: var(--disabled); }
+
+.avatar {
+  border-radius: 50%; object-fit: cover; flex: none;
+  background: var(--grey-300);
+}
+
+/* ---------- Barra superior (MuiAppBar) ---------------------------------- */
+.appbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+  background: #fff; color: var(--text);
+  box-shadow: 0px 4px 8px 0px #6BBBE466;
+}
+.appbar__inner { display: flex; align-items: center; justify-content: space-between; }
+.toolbar { display: flex; align-items: center; min-height: 64px; padding: 0 24px; }
+.toolbar--back { cursor: pointer; padding-left: 100px; gap: 2px; }
+.toolbar--right { justify-content: flex-end; gap: 20px; margin-left: auto; }
+.appbar__program { color: var(--primary); }
+
+.badge { position: relative; display: inline-flex; }
+.badge__dot {
+  position: absolute; top: -2px; right: -4px;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--error); color: #fff; font-size: .75rem; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Menús flotantes (MuiMenu) ----------------------------------- */
+.menu-pop {
+  position: fixed; z-index: 1300; background: #fff; border-radius: 4px;
+  padding: 15px; filter: drop-shadow(0px 2px 8px rgba(0,0,0,0.32));
+  display: none;
+}
+.menu-pop.is-open { display: block; }
+.menu-pop::before {
+  content: ""; position: absolute; top: 0; right: 14px; width: 10px; height: 10px;
+  background: #fff; transform: translateY(-50%) rotate(45deg);
+}
+.menu-pop__title { text-align: center; padding: 8px 0; font-weight: bold; color: var(--primary); }
+.menu-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; max-width: 232px;
+  padding: 8px 16px; margin-top: 16px; cursor: pointer;
+  border: 1px solid var(--primary); border-radius: 4px; color: var(--primary);
+  background: #fff; font-family: inherit; font-size: 1rem; text-align: left;
+}
+.menu-item:first-of-type { margin-top: 0; }
+.menu-item:hover { background: var(--action-hover); }
+
+.notif-list { max-height: 60vh; overflow-y: auto; max-width: 420px; padding: 0 8px; }
+.notif-card {
+  display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--divider);
+}
+.notif-card__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-top: 8px; flex: none; }
+.notif-card--read .notif-card__dot { background: var(--grey-300); }
+.notif-card__date { color: var(--grey-100); font-size: .75rem; margin-top: 4px; }
+.notif-foot { display: flex; align-items: center; justify-content: center; padding-top: 16px; cursor: pointer; color: var(--primary); }
+
+/* ---------- Layout de contenido (MuiContainer fixed) -------------------- */
+.layout { padding-left: var(--drawer-w-mini); }
+.container {
+  width: 100%; margin: 0 auto; padding-left: 50px; padding-right: 24px;
+  max-width: 1200px;
+}
+@media (min-width: 1536px) { .container { max-width: 1536px; } }
+.page { padding-top: 90px; padding-bottom: 100px; }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.page-head__main { flex: 1 1 60%; min-width: 320px; }
+.page-head__aside { flex: 0 1 300px; }
+.titulo-icon { display: flex; align-items: center; gap: 8px; margin: 16px 0; color: var(--primary); }
+.titulo-icon .svg-icon { width: 32px; height: 32px; }
+
+.rich p { margin-bottom: 1rem; line-height: 1.6; color: var(--text); font-size: .875rem; }
+.rich h1, .rich h2, .rich h3 { color: var(--primary); }
+.rich ul { padding-left: 1.5rem; list-style: disc; }
+.rich a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.rich a:hover { text-decoration: underline; }
+
+/* ---------- Pestañas (MuiTabs) ------------------------------------------ */
+.tabs {
+  display: flex; border-bottom: 1px solid var(--divider);
+  position: relative; overflow-x: auto; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs--around { justify-content: space-around; }
+.tab {
+  flex: 1; min-width: 108px; padding: 12px 8px; border: none; background: none;
+  font-family: inherit; font-size: 1rem; font-weight: 500; line-height: 1.5;
+  color: #C0C0C0; cursor: pointer; text-transform: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color .2s;
+}
+.tab.is-active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-panel { padding-top: 24px; }
+.tab-panel[hidden] { display: none; }
+
+/* ---------- Acordeón (MuiAccordion) ------------------------------------- */
+.accordion {
+  background: #F8F8F9; box-shadow: 0px 2px 4px 0px #6BBBE44D;
+  border: 1px solid #eceaea0d; border-radius: 4px; margin-bottom: 16px;
+  overflow: hidden;
+}
+.accordion__summary {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 12px 16px; min-height: 48px; cursor: pointer;
+  background: none; border: none; font-family: inherit; text-align: left;
+}
+.accordion__summary:hover { background: rgba(0,0,0,.02); }
+.accordion__summary-content { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.accordion__chevron { transition: transform .2s; color: rgba(0,0,0,.54); flex: none; }
+.accordion.is-open .accordion__chevron { transform: rotate(180deg); }
+.accordion__details { padding: 8px 16px 16px; display: none; }
+.accordion.is-open .accordion__details { display: block; }
+.accordion--plain { background: #fff; border: 1px solid var(--primary); box-shadow: none; }
+
+.status { display: flex; align-items: center; gap: 1.5rem; }
+.status .svg-icon { width: 24px; height: 24px; }
+
+/* ---------- Barras de progreso ------------------------------------------ */
+.progress { display: flex; align-items: center; gap: 8px; width: 100%; }
+.progress__track { flex: 1; height: 8px; border-radius: 999px; background: var(--grey-300); overflow: hidden; }
+.progress__bar { height: 100%; border-radius: 999px; background: var(--warning); transition: width .4s; }
+.progress__bar--done { background: #2e7d32; }
+.progress__label { min-width: 40px; font-size: .875rem; color: var(--grey-100); }
+
+/* ---------- Divider con texto ------------------------------------------- */
+.divider-text {
+  display: flex; align-items: center; gap: 16px; margin: 16px 0; color: var(--primary);
+}
+.divider-text::before, .divider-text::after {
+  content: ""; flex: 1; height: 1px; background: var(--primary); opacity: .4;
+}
+
+/* ---------- Bienvenida (hero de Cursos Activos) ------------------------- */
+.bienvenida {
+  position: relative; border-radius: 16px; overflow: hidden;
+  border: 1px solid #d7e4f4; box-shadow: 0px 8px 18px rgba(12, 57, 97, 0.14);
+  min-height: 170px; padding: 21px; margin-bottom: 24px; color: #fff;
+  background-size: cover; background-position: center;
+}
+.bienvenida__inner { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+.bienvenida__head { display: flex; gap: 10px; align-items: center; }
+.bienvenida__msg { font-size: 1.25rem; font-weight: 600; line-height: 1.55; }
+.bienvenida .progress__track { background: rgba(255,255,255,.35); }
+.bienvenida .progress__bar { background: #37c77f; }
+
+/* ---------- Filas de materia (Plan de estudios) ------------------------- */
+.materia-row {
+  display: flex; align-items: center; gap: 16px; min-height: 80px;
+  border-bottom: 2px solid #AAB1B6;
+}
+.materia-row__title { flex: 1 1 50%; font-size: 1rem; }
+.materia-row__actions { flex: 1 1 50%; display: flex; gap: 15px; padding-top: 8px; }
+
+/* ---------- Tarjeta de calificación ------------------------------------- */
+.calif-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 20px 0 30px; border-bottom: 1px solid #E0E0E0;
+}
+.calif-card__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+/* ---------- Rejillas y tarjetas genéricas -------------------------------- */
+.grid { display: grid; gap: 24px; column-gap: 32px; }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .grid--2, .grid--3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: #fff; border-radius: 11px; box-shadow: 0px 7px 14px 0px #D3DAE2;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.card__media { width: 100%; height: 160px; object-fit: cover; background: var(--grey-50); }
+.card__body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card__foot { padding: 0 20px 20px; }
+
+.panel { background: #F8F8F9; border-radius: 20px; padding: 38px; }
+.chip {
+  display: inline-flex; align-self: flex-start; align-items: center; height: 24px; padding: 0 10px;
+  border-radius: 12px; font-size: .75rem; font-weight: 500;
+  background: var(--grey-50); color: var(--primary);
+}
+
+/* ---------- Tabla ------------------------------------------------------- */
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 14px 16px; text-align: left; font-size: .9375rem; }
+.table th { color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--grey-300); }
+.table td { border-bottom: 1px solid #E0E0E0; }
+.table tr:hover td { background: var(--action-hover); }
+
+/* ---------- Barra tricolor del detalle de curso ------------------------- */
+.multibar { display: flex; height: 5px; width: 100%; border-radius: 4px; overflow: hidden; margin: 10px 0; }
+.multibar span { flex: 1; }
+.multibar__legend { display: flex; justify-content: space-around; margin-bottom: 23px; color: var(--primary); }
+
+/* ---------- Login ------------------------------------------------------- */
+.login { display: flex; min-height: 100vh; }
+.login__form-col {
+  flex: 0 0 34%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 24px;
+}
+.login__form { width: 100%; max-width: 469px; }
+.login__hero { flex: 1; background-size: cover; background-position: center; position: relative; }
+.login__logo { display: block; margin: 0 auto 16px; min-height: 90px; max-width: 100%; }
+.login__center { text-align: center; }
+.login__fields { display: flex; flex-direction: column; gap: 15px; margin-top: 8px; }
+.login__link { text-align: center; cursor: pointer; color: var(--primary); }
+.login__accesos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 4px; }
+.icon-label { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: var(--primary); }
+.icon-label span { text-align: center; font-size: .875rem; }
+.captcha {
+  display: flex; align-items: center; gap: 12px; width: 302px; max-width: 100%;
+  height: 74px; margin: 0 auto; padding: 0 12px;
+  border: 1px solid #d3d3d3; border-radius: 3px; background: #f9f9f9;
+  box-shadow: 0 0 4px 1px rgba(0,0,0,.08); font-size: 14px; color: #000;
+}
+.captcha__box {
+  width: 28px; height: 28px; border: 2px solid #c1c1c1; border-radius: 2px;
+  background: #fff; cursor: pointer; flex: none; display: flex;
+  align-items: center; justify-content: center; color: #fff;
+}
+.captcha__box.is-checked { background: var(--success); border-color: var(--success); }
+.captcha__brand { margin-left: auto; text-align: center; color: #9b9b9b; font-size: 8px; line-height: 1.4; }
+.captcha__brand b { display: block; font-size: 10px; color: #5b5b5b; }
+.footer { color: var(--text); margin: 20px 0 32px; display: flex; flex-direction: column; gap: 8px; text-align: center; font-size: .875rem; }
+
+/* ---------- Diálogos ---------------------------------------------------- */
+.backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1400;
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.backdrop.is-open { display: flex; }
+.dialog {
+  background: #fff; border-radius: 8px; box-shadow: var(--shadow-8);
+  width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto; padding: 24px;
+}
+.dialog__title { color: var(--primary); margin-bottom: 16px; }
+.dialog__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+/* ---------- Editor simulado (Sala de conversación) ---------------------- */
+.editor { border: 1px solid var(--divider); border-radius: 4px; background: #fff; }
+.editor__bar { display: flex; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--divider); flex-wrap: wrap; }
+.editor__bar button {
+  width: 30px; height: 30px; border: none; background: none; border-radius: 4px;
+  cursor: pointer; color: var(--grey-600); font-size: 14px;
+}
+.editor__bar button:hover { background: var(--action-hover); }
+.editor__area { min-height: 220px; padding: 12px; outline: none; font-size: .9375rem; }
+.editor__area:empty::before { content: attr(data-placeholder); color: var(--grey-300); }
+
+.mensaje { display: flex; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--divider); }
+.mensaje__meta { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mensaje__body { flex: 1; }
+
+/* ---------- Avisos ------------------------------------------------------ */
+.snackbar {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120%);
+  background: #323232; color: #fff; padding: 14px 20px; border-radius: 4px;
+  box-shadow: var(--shadow-8); z-index: 1500; font-size: .875rem;
+  transition: transform .25s ease; max-width: 90vw;
+}
+.snackbar.is-open { transform: translateX(-50%) translateY(0); }
+
+/* ---------- Pantalla de carga inicial ----------------------------------- */
+.splash {
+  position: fixed; inset: 0; background: #F8F8F9; z-index: 1600;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .4s;
+}
+.splash__inner { width: 544px; max-width: 80%; text-align: center; }
+.splash__bar { height: 4px; background: var(--grey-50); border-radius: 2px; overflow: hidden; margin-top: 24px; }
+.splash__bar span { display: block; height: 100%; width: 40%; background: var(--primary); animation: indeterminate 1.4s infinite; }
+@keyframes indeterminate {
+  0%   { margin-left: -40%; }
+  100% { margin-left: 100%; }
+}
+
+/* ---------- Responsivo -------------------------------------------------- */
+@media (max-width: 900px) {
+  .login__form-col { flex: 1 1 100%; }
+  .login__hero { display: none; }
+  .materia-row { flex-direction: column; align-items: stretch; padding: 16px 0; }
+  .materia-row__actions { padding-top: 12px; }
+  .calif-card__head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .panel { padding: 20px; }
+}
+@media (max-width: 600px) {
+  .layout { padding-left: 0; padding-bottom: 56px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+  .sidenav { display: none; }
+  .toolbar { padding: 0 12px; }
+  .toolbar--right { gap: 0; }
+  .appbar__program { display: none; }
+  .login__accesos { gap: 12px; }
+}
+
+/* ---------- Barra inferior y menú (solo móvil) --------------------------- */
+.bottombar { display: none; }
+.sheet { display: none; }
+
+@media (max-width: 600px) {
+  .bottombar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1150;
+    display: flex; align-items: center; height: 56px;
+    background: #fff; border-top: 1px solid #ddd;
+  }
+  .bottombar__btn {
+    flex: 1; height: 100%; border: none; background: none; cursor: pointer;
+    color: var(--primary); display: flex; align-items: center; justify-content: center;
+  }
+  .bottombar__fab {
+    flex: 1; height: 100%; border: none; background: none; cursor: pointer;
+    color: var(--primary); font-size: 34px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sheet {
+    position: fixed; inset: 0; z-index: 1400; background: rgba(0,0,0,.4);
+    display: none; align-items: flex-end;
+  }
+  .sheet.is-open { display: flex; }
+  .sheet__panel {
+    width: 100%; max-height: 75vh; overflow-y: auto; background: #fff;
+    border-radius: 16px 16px 0 0; padding: 12px 16px 32px;
+  }
+  .sheet__handle { width: 40px; height: 4px; border-radius: 2px; background: var(--grey-300); margin: 0 auto 8px; }
+}
+
+/* ---------- Mapa curricular (diálogo ancho) ------------------------------ */
+.dialog--ancho { max-width: 1180px; }
+
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; color: var(--grey-600); }
+.mapa__leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.mapa__scroll { overflow-x: auto; padding-bottom: 8px; }
+.mapa { border-collapse: separate; border-spacing: 6px; width: 100%; min-width: 940px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 600; padding: 8px 6px; border-radius: 4px;
+  width: 15%; text-align: center;
+}
+.mapa__linea {
+  background: #1B2A41; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 600; padding: 8px 10px; border-radius: 4px;
+  width: 10%; text-align: left; vertical-align: middle;
+}
+.mapa__td { background: #EDF3FB; border-radius: 4px; padding: 6px; vertical-align: top; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px; margin-bottom: 6px;
+  font-size: .6875rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 7px; height: 7px; border-radius: 50%; flex: none; margin-top: 4px; }
+
+/* ---------- Mapa curricular (diálogo amplio) ---------------------------- */
+.dialog--ancho { max-width: 1100px; }
+
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; color: var(--grey-600); }
+.mapa__leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.mapa__scroll { overflow-x: auto; }
+.mapa { border-collapse: separate; border-spacing: 6px; width: 100%; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 600; padding: 8px 6px; border-radius: 4px;
+  text-align: center; width: 15%;
+}
+.mapa__linea {
+  background: #17233C; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 600; padding: 8px 10px; border-radius: 4px;
+  text-align: left; width: 130px; vertical-align: middle;
+}
+.mapa__td { vertical-align: top; padding: 0; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px; margin-bottom: 6px;
+  font-size: .6875rem; line-height: 1.35; color: var(--text);
+}
+.mapa__punto { width: 6px; height: 6px; border-radius: 50%; flex: none; margin-top: 4px; }
+
+/* ---------- Mapa curricular (diálogo) ----------------------------------- */
+.dialog--ancho { max-width: 1180px; }
+.mapa__scroll { overflow-x: auto; }
+.mapa { border-collapse: separate; border-spacing: 6px; width: 100%; }
+.mapa__th {
+  background: var(--primary); color: #fff; border-radius: 4px;
+  padding: 10px 8px; font-size: .8125rem; font-weight: 600; text-align: center;
+  min-width: 150px;
+}
+.mapa__linea {
+  background: #1B2A41; color: #fff; border-radius: 4px;
+  padding: 10px 12px; font-size: .8125rem; font-weight: 600; text-align: left;
+  min-width: 150px; vertical-align: middle;
+}
+.mapa__td { vertical-align: top; padding: 0; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  border: 1px solid var(--grey-300); border-left-width: 4px; border-radius: 4px;
+  background: #fff; padding: 8px 10px; margin-bottom: 6px;
+  font-size: .75rem; line-height: 1.35; color: var(--text);
+}
+.mapa__punto { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex: none; }
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; }
+.mapa__leyenda span { display: flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Mapa curricular (diálogo ancho) ------------------------------ */
+.dialog--ancho { max-width: 1180px; }
+.mapa__scroll { overflow-x: auto; }
+.mapa { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 700; padding: 10px 8px; border-radius: 4px;
+  text-align: center; white-space: nowrap;
+}
+.mapa__linea {
+  background: #182B45; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 700; padding: 10px; border-radius: 4px;
+  text-align: left; width: 150px; vertical-align: middle;
+}
+.mapa__td { vertical-align: top; background: #EDF3FA; border-radius: 4px; padding: 6px; min-width: 130px; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px; margin-bottom: 6px;
+  font-size: .6875rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; flex: none; }
+.mapa__leyenda { display: flex; gap: 20px; margin-bottom: 16px; font-size: .8125rem; flex-wrap: wrap; }
+.mapa__leyenda span { display: flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Mapa curricular (diálogo ancho) ------------------------------ */
+.dialog--ancho { max-width: 1180px; }
+.mapa__scroll { overflow-x: auto; }
+.mapa { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 600; padding: 10px 8px; border-radius: 4px;
+  text-align: center; white-space: nowrap;
+}
+.mapa__linea {
+  background: #1B2A3D; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 600; padding: 10px 12px; border-radius: 4px;
+  text-align: left; width: 150px; vertical-align: middle;
+}
+.mapa__td { background: #EDF3FA; border-radius: 4px; padding: 6px; vertical-align: top; width: 15%; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px 10px; margin-bottom: 6px;
+  font-size: .75rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 7px; height: 7px; border-radius: 50%; flex: none; margin-top: 4px; }
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; }
+.mapa__leyenda span { display: flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Mapa curricular (diálogo) ----------------------------------- */
+.dialog--ancho { max-width: 1240px; }
+
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; color: var(--grey-600); }
+.mapa__leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.mapa__scroll { overflow-x: auto; }
+.mapa { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; border-radius: 4px;
+  padding: 10px 8px; font-size: .8125rem; font-weight: 600; text-align: center; width: 15%;
+}
+.mapa__linea {
+  background: #1c2b3d; color: #fff; border-radius: 4px;
+  padding: 10px; font-size: .75rem; font-weight: 600; text-align: left;
+  width: 130px; vertical-align: middle;
+}
+.mapa__td { vertical-align: top; background: #F2F7FD; border-radius: 4px; padding: 6px; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px; margin-bottom: 6px;
+  font-size: .6875rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 7px; height: 7px; border-radius: 50%; flex: none; margin-top: 4px; }
+
+/* ---------- Mapa curricular (diálogo) ----------------------------------- */
+.dialog--ancho { max-width: 1180px; }
+.mapa__scroll { overflow-x: auto; }
+.mapa { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 700; padding: 10px 8px; border-radius: 4px;
+  text-align: center; width: 15%;
+}
+.mapa__linea {
+  background: #14243A; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 700; padding: 10px 12px; border-radius: 4px;
+  text-align: left; width: 148px; vertical-align: middle;
+}
+.mapa__td { background: #EEF4FB; border-radius: 4px; padding: 6px; vertical-align: top; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px 10px; margin-bottom: 6px;
+  font-size: .75rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex: none; }
+.mapa__leyenda { display: flex; gap: 20px; margin-bottom: 16px; font-size: .8125rem; flex-wrap: wrap; }
+.mapa__leyenda span { display: flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Mapa curricular (diálogo) ------------------------------------ */
+.dialog--ancho { max-width: 1180px; }
+.mapa__scroll { overflow-x: auto; }
+.mapa { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; border-radius: 4px;
+  padding: 10px 8px; font-size: .8125rem; font-weight: 600; text-align: center;
+}
+.mapa__linea {
+  background: #1F3350; color: #fff; border-radius: 4px;
+  padding: 10px 12px; font-size: .8125rem; font-weight: 600; text-align: left;
+  width: 150px; vertical-align: middle;
+}
+.mapa__td { vertical-align: top; padding: 0; min-width: 130px; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px 10px; margin-bottom: 6px;
+  font-size: .75rem; line-height: 1.35; color: var(--text);
+}
+.mapa__punto { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex: none; }
+.mapa__leyenda { display: flex; gap: 20px; margin-bottom: 16px; font-size: .8125rem; flex-wrap: wrap; }
+.mapa__leyenda span { display: flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- Mapa curricular (diálogo amplio) ----------------------------- */
+.dialog--ancho { max-width: 1180px; }
+
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; color: var(--grey-600); }
+.mapa__leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.mapa__scroll { overflow-x: auto; }
+.mapa { border-collapse: separate; border-spacing: 6px; width: 100%; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 600; padding: 10px 8px; border-radius: 4px;
+  text-align: center; width: 15%;
+}
+.mapa__linea {
+  background: #15243B; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .75rem; font-weight: 600; padding: 10px; border-radius: 4px;
+  text-align: left; width: 130px; vertical-align: middle;
+}
+.mapa__td { background: #EDF3FA; border-radius: 4px; padding: 6px; vertical-align: top; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px; margin-bottom: 6px;
+  font-size: .6875rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex: none; }
+
+/* ---------- Mapa curricular (diálogo ancho) ------------------------------ */
+.dialog--ancho { max-width: 1180px; }
+
+.mapa__leyenda { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; font-size: .8125rem; color: var(--grey-600); }
+.mapa__leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mapa__leyenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.mapa__scroll { overflow-x: auto; }
+.mapa { border-collapse: separate; border-spacing: 6px; width: 100%; min-width: 900px; }
+.mapa__th {
+  background: var(--primary); color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 600; padding: 10px 8px; border-radius: 4px;
+  text-align: center; width: 15%;
+}
+.mapa__linea {
+  background: #16273D; color: #fff; font-family: Gotham, Roboto, sans-serif;
+  font-size: .8125rem; font-weight: 600; padding: 10px 12px; border-radius: 4px;
+  text-align: left; width: 130px; vertical-align: middle;
+}
+.mapa__td { background: #EEF4FB; border-radius: 4px; padding: 6px; vertical-align: top; }
+.mapa__materia {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #fff; border: 1px solid var(--grey-300); border-left-width: 4px;
+  border-radius: 4px; padding: 8px 10px; margin-bottom: 6px;
+  font-size: .75rem; line-height: 1.35; color: var(--text);
+}
+.mapa__materia:last-child { margin-bottom: 0; }
+.mapa__punto { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 4px; }
+
+/* ---------- Recursos de la certificación y visor de frames --------------- */
+.recursos { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.recurso {
+  display: flex; align-items: center; gap: 16px; width: 100%; text-align: left;
+  padding: 14px 18px; cursor: pointer; font-family: inherit;
+  background: #F8F8F9; border: 1px solid transparent; border-left: 4px solid var(--grey-300);
+  border-radius: 4px; box-shadow: 0px 2px 4px 0px #6BBBE44D;
+  transition: border-color .2s, background-color .2s;
+}
+.recurso:hover { background: #F1F5FA; }
+.recurso.is-active { border-left-color: var(--primary); background: #EEF4FB; }
+.recurso__num {
+  font-family: Gotham, Roboto, sans-serif; font-weight: 600; font-size: 1.25rem;
+  color: var(--grey-300); flex: none; width: 34px;
+}
+.recurso.is-active .recurso__num { color: var(--primary); }
+.recurso__cuerpo { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.recurso__titulo { font-size: 1rem; font-weight: 600; color: var(--text); }
+.recurso__desc { font-size: .8125rem; color: var(--grey-100); }
+.recurso__meta { display: flex; align-items: center; gap: 16px; flex: none; }
+
+.visor {
+  border: 1px solid var(--divider); border-radius: 8px; overflow: hidden; background: #fff;
+  box-shadow: 0px 2px 4px 0px #6BBBE44D;
+}
+.visor__barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 16px; border-bottom: 1px solid var(--divider); background: #F8F8F9;
+  flex-wrap: wrap;
+}
+.visor__frame { width: 100%; height: 78vh; min-height: 520px; border: none; display: block; background: #fff; }
+
+@media (max-width: 600px) {
+  .recurso { flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
+  .recurso__meta { width: 100%; justify-content: space-between; }
+  .visor__frame { height: 70vh; min-height: 420px; }
+  .visor__barra .btn { flex: 1; }
+}
+
+/* ---------- Aviso cuando un recurso aún no tiene contenido --------------- */
+.visor__vacio {
+  padding: 48px 32px; text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 12px; min-height: 360px; justify-content: center;
+  background: repeating-linear-gradient(45deg, #fbfcfe, #fbfcfe 14px, #f4f7fb 14px, #f4f7fb 28px);
+}
+.visor__vacio p { max-width: 520px; margin: 0; }
+.visor__vacio code {
+  background: #E6EFFC; color: var(--primary); padding: 2px 6px;
+  border-radius: 3px; font-size: .875rem;
+}
+.visor__ruta { font-size: 1rem !important; padding: 8px 14px !important; }
