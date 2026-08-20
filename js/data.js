@@ -31,10 +31,10 @@ const CONFIG = {
 
   /* --- Alumno en sesión -------------------------------------------------- */
   usuario: {
-    nombre: "Ana Sofía Márquez Delgado",
+    nombre: "Juan Hernández",
     matricula: "BXM-2026-00412",
     ciudad: "Ciudad de México",
-    correo: "ana.marquez@alumnos.agcollege.mx",
+    correo: "juan.hernandez@bachilleratoxmexico.mx",
     telefono: "55 3907 4218",
     foto: "img/avatar.jpg",
     programa: "Bachillerato por México",
@@ -47,7 +47,7 @@ const CONFIG = {
     titulo: "BIENVENIDO/A",
     subtitulo: "Bachillerato por México",
     instruccion: "Para iniciar sesión,<br>ingresa tu usuario y contraseña",
-    usuarioDemo: "BXM-2026-00412",
+    usuarioDemo: "BachilleratoXMexico",
     passwordDemo: "demo1234",
     accesos: [
       { icono: "induccion", texto: "Inducción" },
