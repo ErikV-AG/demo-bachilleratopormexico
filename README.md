@@ -38,6 +38,7 @@ campus-demo/
 ├── img/                Logos e imágenes del proyecto original (comprimidas)
 ├── fonts/              Gotham (.otf/.ttf) tal como los usa el proyecto original
 ├── cursos/             ← AQUÍ VA EL CONTENIDO DE LA CERTIFICACIÓN (ver abajo)
+├── video/              ← AQUÍ VA EL VIDEO DE PERSON-AG (ver abajo)
 └── instalar-contenido.py   Script que coloca los ZIP de Rise en su carpeta
 ```
 
@@ -100,6 +101,24 @@ instrucciones. Puedes ir agregándolos de uno en uno.
 En el borde derecho del campus hay un cintillo **Person-AG**. Al hacer clic se recorre y muestra los
 avatares disponibles; al elegir uno se abre a pantalla completa dentro de un frame, con una X para
 cerrar (o la tecla Esc). Al cerrar se descarga el frame, de modo que el avatar deja de escuchar.
+
+Al abrir el cintillo también se reproduce un video de introducción a **80 % de la pantalla**, encima
+del campus: arranca con sonido y tiene pausa, silencio y X para cerrar. Al terminar el video, el
+reproductor se cierra solo y quedan a la vista las opciones de avatares.
+
+Coloca tu video en `video/person-ag.mp4` (hay un `LEEME.txt` en esa carpeta con el detalle). Si el
+archivo no está, el cintillo abre directo con los avatares, sin video. Se configura en `js/data.js`:
+
+```js
+video: {
+  archivo: "video/person-ag.mp4",
+  repetirEnCadaApertura: true,   // false = solo la primera vez por sesión
+},
+```
+
+Formato recomendado: MP4 con video H.264 y audio AAC. Algunos navegadores bloquean el audio
+automático; si ocurre, el video arranca en silencio y aparece un aviso para activarlo con el ícono
+de sonido.
 
 Los avatares se configuran en `js/data.js`, bloque `PERSON_AG`:
 

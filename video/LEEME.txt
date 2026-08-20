@@ -1,0 +1,37 @@
+Carpeta del video de Person-AG
+==============================
+
+Aquí va el video que se reproduce al abrir el cintillo "Person-AG"
+del borde derecho del campus.
+
+CÓMO COLOCARLO
+1. Copia tu video en esta carpeta.
+2. Nómbralo:  person-ag.mp4
+
+   Debe quedar:  video/person-ag.mp4
+
+Si prefieres otro nombre o formato, cambia la ruta en js/data.js:
+
+   const PERSON_AG = {
+     video: {
+       archivo: "video/person-ag.mp4",     <- aquí
+       repetirEnCadaApertura: true,        <- false = solo la primera vez por sesión
+     },
+     ...
+
+FORMATO RECOMENDADO
+   MP4 con video H.264 y audio AAC. Es el que reproducen todos los
+   navegadores sin complicaciones. También sirven .webm y .mov (este
+   último no funciona en Firefox).
+
+CÓMO SE COMPORTA
+   - Se abre al 80 % de la pantalla, encima del campus.
+   - Arranca con sonido. Si el navegador bloquea el audio, arranca en
+     silencio y avisa para que lo actives con el ícono de sonido.
+   - Tiene pausa, silencio y X para cerrar. También cierra con Esc.
+   - Al terminar el video, el reproductor se cierra solo.
+
+SI NO HAY VIDEO
+   No pasa nada: el cintillo abre directo con las opciones de avatares.
+
+Este archivo LEEME.txt puedes borrarlo cuando ya esté el video.

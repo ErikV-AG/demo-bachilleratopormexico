@@ -242,6 +242,23 @@ function shell(rutaActiva, contenido) {
     </div>
   </div>
 
+  <!-- Reproductor que acompaña la apertura del cintillo Person-AG -->
+  <div class="person-video" id="person-video">
+    <div class="person-video__caja">
+      <video id="person-video-el" class="person-video__el" playsinline preload="auto"></video>
+      <div class="person-video__controles">
+        <button class="person-video__btn" data-accion="video-pausa" aria-label="Pausar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="person-video__btn" data-accion="video-mute" aria-label="Silenciar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+        <span class="person-video__tiempo" id="person-video-tiempo">0:00</span>
+        <button class="person-video__btn person-video__btn--cerrar" data-accion="video-cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+    </div>
+  </div>
+
   <div class="person-visor" id="person-visor">
     <div class="person-visor__barra">
       <span class="h4 c-primary" id="person-visor-titulo"></span>
@@ -510,6 +527,66 @@ VISTAS["cursos-detalles"] = () => {
     </div>
     ${tabs("detalle", ["Contenido", "Actividades/Casos", "Foros", "Clases", "Evaluaciones"], paneles, 0, true)}`;
 };
+
+/* ---------- Reproductor del cintillo Person-AG --------------------------- */
+let videoPersonVisto = false;
+
+function cerrarVideoPerson(root = document) {
+  const caja = $("#person-video", root);
+  const vid = $("#person-video-el", root);
+  if (!caja) return;
+  caja.classList.remove("is-open");
+  if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
+}
+
+async function abrirVideoPerson(root) {
+  const cfg = (PERSON_AG.video) || {};
+  if (!cfg.archivo) return;
+  if (!cfg.repetirEnCadaApertura && videoPersonVisto) return;
+
+  /* Si el archivo no está, el cintillo simplemente abre sin video */
+  try {
+    const r = await fetch(cfg.archivo, { method: "HEAD" });
+    if (!r.ok) return;
+  } catch (_) { /* con file:// no se puede consultar: se intenta reproducir */ }
+
+  const caja = $("#person-video", root);
+  const vid = $("#person-video-el", root);
+  if (!caja || !vid) return;
+
+  videoPersonVisto = true;
+  vid.src = cfg.archivo;
+  vid.muted = false;
+  vid.currentTime = 0;
+  caja.classList.add("is-open");
+  sincronizarControlesVideo(root);
+
+  try {
+    await vid.play();                       // arranca con sonido
+  } catch (_) {
+    vid.muted = true;                       // si el navegador bloquea el audio, arranca en silencio
+    sincronizarControlesVideo(root);
+    try { await vid.play(); } catch (__) { cerrarVideoPerson(root); return; }
+    toast("El navegador bloqueó el audio: actívalo con el ícono de sonido.");
+  }
+}
+
+function sincronizarControlesVideo(root) {
+  const vid = $("#person-video-el", root);
+  const bMute = $("[data-accion='video-mute']", root);
+  const bPausa = $("[data-accion='video-pausa']", root);
+  if (!vid || !bMute || !bPausa) return;
+
+  bMute.innerHTML = vid.muted
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm18.6-1.6-1.4-1.4L17 9.2 13.8 6l-1.4 1.4L15.6 10.6 12.4 13.8l1.4 1.4L17 12l3.2 3.2 1.4-1.4-3.2-3.2z"/></svg>`
+    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>`;
+  bMute.setAttribute("aria-label", vid.muted ? "Activar sonido" : "Silenciar");
+
+  bPausa.innerHTML = vid.paused
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`
+    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`;
+  bPausa.setAttribute("aria-label", vid.paused ? "Reproducir" : "Pausar");
+}
 
 /* Carga un recurso de la certificación en el visor.
    Si la carpeta de /cursos todavía no tiene el paquete, explica cómo agregarlo. */
@@ -843,6 +920,21 @@ function render() {
 
 /* ---------- Interacciones del shell y de las vistas --------------------- */
 function enlazarShell(root) {
+  /* Reproductor de Person-AG: se cierra solo al terminar el video */
+  const vidPerson = $("#person-video-el", root);
+  if (vidPerson) {
+    vidPerson.addEventListener("ended", () => cerrarVideoPerson(root));
+    vidPerson.addEventListener("error", () => cerrarVideoPerson(root));
+    vidPerson.addEventListener("play", () => sincronizarControlesVideo(root));
+    vidPerson.addEventListener("pause", () => sincronizarControlesVideo(root));
+    vidPerson.addEventListener("timeupdate", () => {
+      const t = $("#person-video-tiempo", root);
+      if (!t || !isFinite(vidPerson.duration)) return;
+      const falta = Math.max(0, Math.ceil(vidPerson.duration - vidPerson.currentTime));
+      t.textContent = `${Math.floor(falta / 60)}:${String(falta % 60).padStart(2, "0")}`;
+    });
+  }
+
   /* Si la vista trae el visor de la certificación, carga el primer recurso */
   if ($("#visor-cuerpo", root)) cargarRecurso(CERTIFICACION.recursos[0], root);
 
@@ -875,7 +967,22 @@ function enlazarShell(root) {
       if (a === "person-toggle") {
         const c = $("#person", root);
         c.classList.toggle("is-open");
-        acc.setAttribute("aria-expanded", c.classList.contains("is-open") ? "true" : "false");
+        const abierto = c.classList.contains("is-open");
+        acc.setAttribute("aria-expanded", abierto ? "true" : "false");
+        if (abierto) abrirVideoPerson(root); else cerrarVideoPerson(root);
+        return;
+      }
+      if (a === "video-cerrar") { cerrarVideoPerson(root); return; }
+      if (a === "video-pausa") {
+        const v = $("#person-video-el", root);
+        if (v.paused) v.play(); else v.pause();
+        sincronizarControlesVideo(root);
+        return;
+      }
+      if (a === "video-mute") {
+        const v = $("#person-video-el", root);
+        v.muted = !v.muted;
+        sincronizarControlesVideo(root);
         return;
       }
       if (a === "person-cerrar") {
@@ -979,6 +1086,8 @@ function iniciar() {
   window.addEventListener("hashchange", render);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    const vid = $("#person-video");
+    if (vid && vid.classList.contains("is-open")) cerrarVideoPerson();
     const v = $("#person-visor");
     if (v && v.classList.contains("is-open")) {
       v.classList.remove("is-open");

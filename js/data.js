@@ -34,7 +34,7 @@ const CONFIG = {
     nombre: "Juan Hernández",
     matricula: "BXM-2026-00412",
     ciudad: "Ciudad de México",
-    correo: "juan.hernandez@bachilleratoxmexico.mx",
+    correo: "juan.hernandez@bxm.mx",
     telefono: "55 3907 4218",
     foto: "img/avatar.jpg",
     programa: "Bachillerato por México",
@@ -186,6 +186,16 @@ const CERTIFICACION = {
    ========================================================================== */
 const PERSON_AG = {
   etiqueta: "Person-AG",
+
+  /* Video que se reproduce al abrir el cintillo.
+     - archivo: colócalo en la carpeta /video (mp4 recomendado, H.264 + AAC)
+     - repetirEnCadaApertura: true = suena cada vez; false = solo la primera vez por sesión
+     Si el archivo no existe, el cintillo abre directo sin video. */
+  video: {
+    archivo: "video/person-ag.mp4",
+    repetirEnCadaApertura: true,
+  },
+
   avatares: [
     { id: "alan", nombre: "Alan Turing", url: "https://erikv-ag.github.io/profesores/diplomadoIA-cert3_alan.html" },
     { id: "uno",  nombre: "UNO",         url: "https://erikv-ag.github.io/profesores/diplomadoIA-cert2_uno.html" },
