@@ -435,7 +435,8 @@ a { color: var(--primary); }
   align-items: center; justify-content: center; padding: 24px;
 }
 .login__form { width: 100%; max-width: 469px; }
-.login__hero { flex: 1; background-size: cover; background-position: center; position: relative; }
+/* La imagen se ancla a su borde izquierdo: al angostarse recorta por la derecha, no por el centro */
+.login__hero { flex: 1; background-size: cover; background-position: left center; position: relative; }
 .login__logo { display: block; margin: 0 auto 16px; min-height: 90px; max-width: 100%; }
 .login__center { text-align: center; }
 .login__fields { display: flex; flex-direction: column; gap: 15px; margin-top: 8px; }
@@ -886,3 +887,66 @@ a { color: var(--primary); }
   border-radius: 3px; font-size: .875rem;
 }
 .visor__ruta { font-size: 1rem !important; padding: 8px 14px !important; }
+
+/* ---------- Person-AG: cintillo lateral derecho -------------------------- */
+.person {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+  z-index: 1250; display: flex; align-items: stretch;
+}
+
+/* Pestaña: cuarto de círculo apoyado en el borde derecho */
+.person__tab {
+  width: 46px; padding: 22px 0; border: none; cursor: pointer;
+  background: var(--primary); color: #fff;
+  border-radius: 24px 0 0 24px;
+  box-shadow: -3px 0 12px rgba(12, 77, 136, .35);
+  display: flex; align-items: center; justify-content: center;
+  font-family: Gotham, Roboto, sans-serif; font-weight: 600; letter-spacing: .04em;
+  transition: background-color .2s;
+}
+.person__tab:hover { background: var(--primary-300); }
+.person__tab-texto { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .875rem; white-space: nowrap; }
+
+/* Panel que se recorre al abrir */
+.person__panel {
+  order: -1; display: flex; flex-direction: column; gap: 10px; justify-content: center;
+  background: #fff; border-radius: 12px 0 0 12px;
+  box-shadow: -4px 0 18px rgba(0, 0, 0, .18);
+  overflow: hidden; white-space: nowrap;
+  max-width: 0; padding: 0; opacity: 0;
+  transition: max-width .3s cubic-bezier(.4, 0, .2, 1), padding .3s, opacity .2s;
+}
+.person.is-open .person__panel { max-width: 260px; padding: 16px; opacity: 1; }
+
+.person__avatar {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 16px; cursor: pointer; font-family: inherit; font-size: 1rem;
+  color: var(--primary); background: #fff;
+  border: 1px solid var(--primary); border-radius: 4px; text-align: left;
+}
+.person__avatar:hover { background: var(--action-hover); }
+.person__avatar .svg-icon { flex: none; }
+
+/* Visor del avatar */
+.person-visor {
+  position: fixed; inset: 0; z-index: 1450; background: #fff;
+  display: none; flex-direction: column;
+}
+.person-visor.is-open { display: flex; }
+.person-visor__barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 20px; border-bottom: 1px solid var(--divider); background: #F8F8F9; flex: none;
+}
+.person-visor__cerrar {
+  width: 40px; height: 40px; border: none; background: none; cursor: pointer;
+  color: var(--primary); font-size: 32px; line-height: 1; border-radius: 50%;
+}
+.person-visor__cerrar:hover { background: var(--action-hover); }
+.person-visor__cuerpo { flex: 1; min-height: 0; }
+.person-visor__frame { width: 100%; height: 100%; border: none; display: block; }
+
+@media (max-width: 600px) {
+  .person { top: auto; bottom: 76px; transform: none; }
+  .person__tab { width: 40px; padding: 16px 0; }
+  .person.is-open .person__panel { max-width: 200px; padding: 12px; }
+}

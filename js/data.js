@@ -22,15 +22,19 @@ const CONFIG = {
   nombreEmpresa: "Bachillerato por México",
   logo: "img/logo.png",
   logoMini: "img/logo-mini.png",
-  imagenLogin: "img/login-hero.jpg",
+  imagenLogin: "img/login-hero.jpeg",
+  /* Punto de anclaje de la imagen del login. "left center" la fija por su borde
+     izquierdo; si al angostar la ventana se pierde el sujeto, prueba
+     "25% center" o "center". */
+  anclajeImagenLogin: "left center",
   copyright: "© 2026 Academia Global. Todos los derechos reservados.",
 
   /* --- Alumno en sesión -------------------------------------------------- */
   usuario: {
-    nombre: "Juan Hernández",
+    nombre: "Ana Sofía Márquez Delgado",
     matricula: "BXM-2026-00412",
     ciudad: "Ciudad de México",
-    correo: "juan.hernandez@alumnos.agcollege.mx",
+    correo: "ana.marquez@alumnos.agcollege.mx",
     telefono: "55 3907 4218",
     foto: "img/avatar.jpg",
     programa: "Bachillerato por México",
@@ -43,7 +47,7 @@ const CONFIG = {
     titulo: "BIENVENIDO/A",
     subtitulo: "Bachillerato por México",
     instruccion: "Para iniciar sesión,<br>ingresa tu usuario y contraseña",
-    usuarioDemo: "BachilleratoXMexico",
+    usuarioDemo: "BXM-2026-00412",
     passwordDemo: "demo1234",
     accesos: [
       { icono: "induccion", texto: "Inducción" },
@@ -171,6 +175,20 @@ const CERTIFICACION = {
       descripcion: "Cuarto bloque de contenido con actividades interactivas." },
     { id: "cierre",       titulo: "Cierre",        ruta: "cursos/cierre/index.html",       duracion: "15 min", estatus: "Sin Iniciar",
       descripcion: "Recapitulación, conclusiones y siguientes pasos de la certificación." },
+  ],
+};
+
+/* ==========================================================================
+   PERSON-AG — avatares conversacionales
+   --------------------------------------------------------------------------
+   Cintillo desplegable en el borde derecho del campus. Cada avatar se abre
+   dentro de un frame, sobre la pantalla actual.
+   ========================================================================== */
+const PERSON_AG = {
+  etiqueta: "Person-AG",
+  avatares: [
+    { id: "alan", nombre: "Alan Turing", url: "https://erikv-ag.github.io/profesores/diplomadoIA-cert3_alan.html" },
+    { id: "uno",  nombre: "UNO",         url: "https://erikv-ag.github.io/profesores/diplomadoIA-cert2_uno.html" },
   ],
 };
 

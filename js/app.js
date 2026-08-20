@@ -104,7 +104,7 @@ function vistaLogin() {
         </div>
       </div>
     </div>
-    <div class="login__hero" style="background-image:url('${CONFIG.imagenLogin}')"></div>
+    <div class="login__hero" style="background-image:url('${CONFIG.imagenLogin}');background-position:${CONFIG.anclajeImagenLogin || "left center"}"></div>
   </div>`;
 }
 
@@ -227,6 +227,27 @@ function shell(rutaActiva, contenido) {
     <div class="menu-pop__title h3">Más información</div>
     ${MENU.informacion.map((it) => `
       <button class="menu-item" data-ruta="${it.id}">${icon(it.icono)}<span>${esc(it.texto)}</span></button>`).join("")}
+  </div>
+
+  <!-- Person-AG: cintillo en el borde derecho -->
+  <div class="person" id="person">
+    <button class="person__tab" data-accion="person-toggle" aria-expanded="false">
+      <span class="person__tab-texto">${esc(PERSON_AG.etiqueta)}</span>
+    </button>
+    <div class="person__panel">
+      ${PERSON_AG.avatares.map((a) => `
+        <button class="person__avatar" data-person="${a.id}">
+          ${icon("users")}<span>${esc(a.nombre)}</span>
+        </button>`).join("")}
+    </div>
+  </div>
+
+  <div class="person-visor" id="person-visor">
+    <div class="person-visor__barra">
+      <span class="h4 c-primary" id="person-visor-titulo"></span>
+      <button class="person-visor__cerrar" data-accion="person-cerrar" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="person-visor__cuerpo" id="person-visor-cuerpo"></div>
   </div>
 
   <nav class="bottombar">
@@ -851,6 +872,18 @@ function enlazarShell(root) {
     const acc = e.target.closest("[data-accion]");
     if (acc) {
       const a = acc.dataset.accion;
+      if (a === "person-toggle") {
+        const c = $("#person", root);
+        c.classList.toggle("is-open");
+        acc.setAttribute("aria-expanded", c.classList.contains("is-open") ? "true" : "false");
+        return;
+      }
+      if (a === "person-cerrar") {
+        const v = $("#person-visor", root);
+        v.classList.remove("is-open");
+        $("#person-visor-cuerpo", root).innerHTML = "";   // detiene el avatar al cerrar
+        return;
+      }
       if (a === "menu-movil") { $("#sheet-movil", root).classList.toggle("is-open"); return; }
       if (a === "menu-notif") return abrirMenu("menu-notif", acc);
       if (a === "menu-info") return abrirMenu("menu-info", acc);
@@ -893,6 +926,21 @@ function enlazarShell(root) {
       if (a === "editar-perfil" || a === "editar-foto") return toast("Demo: edición de perfil deshabilitada.");
     }
 
+    /* Person-AG */
+    const av = e.target.closest("[data-person]");
+    if (av) {
+      const item = PERSON_AG.avatares.find((x) => x.id === av.dataset.person);
+      if (item) {
+        $("#person-visor-titulo", root).textContent = item.nombre;
+        $("#person-visor-cuerpo", root).innerHTML =
+          `<iframe class="person-visor__frame" src="${item.url}" title="${esc(item.nombre)}" allow="microphone; camera; autoplay" allowfullscreen></iframe>`;
+        $("#person-visor", root).classList.add("is-open");
+        $("#person", root).classList.remove("is-open");
+        $(".person__tab", root).setAttribute("aria-expanded", "false");
+      }
+      return;
+    }
+
     /* Visor de recursos de la certificación */
     const rec = e.target.closest("[data-recurso]");
     if (rec) {
@@ -929,6 +977,14 @@ function iniciar() {
     render();
   }, 700);
   window.addEventListener("hashchange", render);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const v = $("#person-visor");
+    if (v && v.classList.contains("is-open")) {
+      v.classList.remove("is-open");
+      $("#person-visor-cuerpo").innerHTML = "";
+    }
+  });
   /* Cierra los menús flotantes al hacer clic fuera de ellos (se registra una sola vez) */
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".menu-pop") && !e.target.closest("[data-accion^='menu-']")) {

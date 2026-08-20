@@ -95,6 +95,22 @@ Se copia el contenido de `content`, no la carpeta `content` completa. Si te qued
 Cada recurso que aún no tenga contenido muestra en el visor un aviso con su ruta exacta y las
 instrucciones. Puedes ir agregándolos de uno en uno.
 
+### Person-AG (avatares conversacionales)
+
+En el borde derecho del campus hay un cintillo **Person-AG**. Al hacer clic se recorre y muestra los
+avatares disponibles; al elegir uno se abre a pantalla completa dentro de un frame, con una X para
+cerrar (o la tecla Esc). Al cerrar se descarga el frame, de modo que el avatar deja de escuchar.
+
+Los avatares se configuran en `js/data.js`, bloque `PERSON_AG`:
+
+```js
+{ id: "alan", nombre: "Alan Turing",
+  url: "https://erikv-ag.github.io/profesores/diplomadoIA-cert3_alan.html" }
+```
+
+Agrega o quita objetos de `avatares` y el cintillo se ajusta solo. Como el contenido se carga desde
+un dominio externo, requiere conexión a internet.
+
 ### Cambiar, agregar o quitar recursos
 
 La lista vive en `js/data.js`, en el bloque `CERTIFICACION`:
@@ -140,6 +156,11 @@ plataforma del proyecto real):
 ```js
 colorPrimario: "#F0D224",   // por ejemplo, la variante Coppel
 ```
+
+**Ajustar el encuadre de la imagen del login:** `CONFIG.anclajeImagenLogin` fija el punto de anclaje.
+Viene en `"left center"` (la imagen se alinea por su borde izquierdo y recorta por la derecha al
+angostar la ventana). Si prefieres conservar el sujeto de la foto en pantallas menos anchas, usa
+`"25% center"` o `"center"`.
 
 **Cambiar el logo:** reemplaza `img/logo.png` (versión completa, ~296×98) y `img/logo-mini.png`
 (versión reducida, 56×56). Mantén los nombres o actualiza las rutas en `CONFIG`.
